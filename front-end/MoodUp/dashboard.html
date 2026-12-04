@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MoodUp - Dashboard</title>
+    <script>
+      (function () {
+        var token = localStorage.getItem("moodup_token");
+        var rawUser = localStorage.getItem("moodup_user");
+        if (!token || !rawUser) {
+          window.location.replace("error.html?code=401");
+          return;
+        }
+        try {
+          var user = JSON.parse(rawUser);
+          if (!user || typeof user !== "object") {
+            window.location.replace("error.html?code=401");
+          }
+        } catch (e) {
+          window.location.replace("error.html?code=401");
+        }
+      })();
+    </script>
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico?v2" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="dashboard.css" />
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      crossorigin="anonymous"
+      defer
+    ></script>
+    <script src="auth.js" defer></script>
+    <script src="sidebar.js" defer></script>
+    <script src="dashboard.js" defer></script>
+  </head>
+
+  <body class="d-flex vh-100 overflow-hidden">
+    <aside
+      class="sidebar offcanvas-md offcanvas-start d-flex flex-column flex-shrink-0 h-100 p-3"
+      tabindex="-1"
+      id="sidebar"
+      aria-labelledby="sidebarLabel"
+    >
+      <a
+        href="index.html"
+        class="d-flex align-items-center justify-content-center w-100 gap-2 mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none"
+      >
+        <img
+          src="img/logo_black.svg"
+          alt="Logo MoodUp"
+          width="150"
+          height="90"
+          fetchpriority="high"
+        />
+      </a>
+
+      <hr class="sidebar-separator my-3" />
+
+      <span class="text-white-50 text-uppercase small px-3 mb-2 fw-semibold">
+        Menú
+      </span>
+
+      <ul class="nav nav-pills flex-column gap-1" id="menuNavegacion">
+        <li class="nav-item">
+          <a
+            href="dashboard.html"
+            class="nav-link active d-flex align-items-center gap-2"
+            id="navLinkInicio"
+            aria-label="Inicio"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              fill="currentColor"
+              class="bi bi-columns-gap"
+              viewBox="0 0 16 16"
+              aria-hidden="true"
+            >
+              <path
+                d="M6 1v3H1V1zM1 0a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1V1a1 1 0 0 0-1-1zm14 12v3h-5v-3zm-5-1a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1zM6 8v7H1V8zM1 7a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zm14-6v7h-5V1zm-5-1a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1V1a1 1 0 0 0-1-1z"
+              />
+            </svg>
+            <span>Inicio</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
+            href="proyectos.html"
+            class="nav-link d-flex align-items-center gap-2"
+            id="navLinkProyectos"
+            aria-label="Proyectos"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              fill="currentColor"
+              class="bi bi-folder"
+              viewBox="0 0 16 16"
+              aria-hidden="true"
+            >
+              <path
+                d="M.54 3.87.5 3a2 2 0 0 1 2-2h3.672a2 2 0 0 1 1.414.586l.828.828A2 2 0 0 0 9.828 3h3.982a2 2 0 0 1 1.992 2.181l-.637 7A2 2 0 0 1 13.174 14H2.826a2 2 0 0 1-1.991-1.819l-.637-7a2 2 0 0 1 .342-1.31zM2.19 4a1 1 0 0 0-.996 1.09l.637 7a1 1 0 0 0 .995.91h10.348a1 1 0 0 0 .995-.91l.637-7A1 1 0 0 0 13.81 4zm4.69-1.707A1 1 0 0 0 6.172 2H2.5a1 1 0 0 0-1 .981l.006.139q.323-.119.684-.12h5.396z"
+              />
+            </svg>
+            <span>Proyectos</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer w-100 mt-auto">
+        <hr class="sidebar-separator my-3" />
+        <div class="dropdown">
+          <a
+            href="#"
+            class="d-flex align-items-center text-white text-decoration-none dropdown-toggle fw-semibold"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+            id="dropdownUsuario"
+            aria-label="Menú de usuario"
+          >
+            <img
+              src="https://ui-avatars.com/api/?background=118ab2&color=fff&name=Bradley"
+              alt="Avatar"
+              width="32"
+              height="32"
+              class="rounded-circle me-2"
+              id="avatarUsuario"
+            />
+            <span
+              id="nombreUsuarioSidebar"
+              class="text-truncate d-inline-block"
+              style="max-width: 135px"
+              title="Usuario"
+            ></span>
+          </a>
+          <ul
+            class="dropdown-menu dropdown-menu-dark text-small shadow"
+            aria-labelledby="dropdownUsuario"
+          >
+            <li>
+              <a
+                class="dropdown-item d-flex align-items-center gap-2"
+                href="configuracion.html"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  fill="currentColor"
+                  class="bi bi-gear"
+                  viewBox="0 0 16 16"
+                >
+                  <path
+                    d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492M5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0"
+                  />
+                  <path
+                    d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115z"
+                  />
+                </svg>
+                Configuración
+              </a>
+            </li>
+            <li><hr class="dropdown-divider border-secondary opacity-25" /></li>
+            <li>
+              <a
+                class="dropdown-item d-flex align-items-center gap-2"
+                href="login.html"
+                id="btnCerrarSesion"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  fill="currentColor"
+                  class="bi bi-box-arrow-right"
+                  viewBox="0 0 16 16"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0z"
+                  />
+                  <path
+                    fill-rule="evenodd"
+                    d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708z"
+                  />
+                </svg>
+                Cerrar sesión
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <div
+      class="flex-grow-1 min-vw-0 vh-100 overflow-auto"
+      id="contenidoPrincipal"
+    >
+      <header
+        class="header-dashboard bg-white border-bottom border-custom d-flex align-items-center justify-content-between gap-3 sticky-top px-4 py-3"
+      >
+        <!-- Lado Izquierdo: Menú mobile y título de contexto -->
+        <div class="d-flex align-items-center gap-2">
+          <button
+            class="btn btn-icon d-md-none"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#sidebar"
+            aria-controls="sidebar"
+            aria-label="Abrir menú"
+            id="btnToggleSidebar"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              fill="currentColor"
+              class="bi bi-list"
+              viewBox="0 0 16 16"
+              aria-hidden="true"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"
+              />
+            </svg>
+          </button>
+          <button
+            class="btn btn-icon d-none d-lg-inline-flex"
+            type="button"
+            aria-controls="sidebar"
+            aria-expanded="true"
+            aria-label="Contraer menú lateral"
+            id="btnColapsarSidebar"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              fill="currentColor"
+              class="bi bi-list"
+              viewBox="0 0 16 16"
+              aria-hidden="true"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"
+              />
+            </svg>
+          </button>
+          <span class="text-sub small d-none d-md-inline">
+            Espacio de trabajo personal
+          </span>
+        </div>
+
+        <!-- Acción principal -->
+        <div class="d-flex align-items-center gap-3">
+          <button
+            class="btn btn-moodup-primary d-inline-flex align-items-center gap-2"
+            data-bs-toggle="modal"
+            data-bs-target="#nuevoProyectoModal"
+            type="button"
+            id="btnAbrirModalProyecto"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              fill="currentColor"
+              class="bi bi-plus-lg"
+              viewBox="0 0 16 16"
+              aria-hidden="true"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"
+              />
+            </svg>
+            <span>Nuevo Proyecto</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="container-fluid px-3 px-md-4 py-4 pb-5 bg-body-tertiary">
+        <div class="row align-items-center g-3 mb-4">
+          <div class="col-12">
+            <h1 class="text-main fw-bold fs-3 mb-1" id="tituloSaludo">
+              Hola, <span id="nombreUsuarioSaludo"></span>!
+            </h1>
+            <p class="text-sub fs-6 mb-0">
+              Resumen operativo y pulso de tus equipos de trabajo.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-3 g-xl-4 mb-4">
+          <div class="col-6 col-xl-3">
+            <div
+              class="card h-100 p-3 shadow-sm border-0 rounded-3 bg-white"
+            >
+              <div
+                class="d-flex align-items-center justify-content-between mb-2"
+              >
+                <span class="text-sub small fw-bold">Proyectos</span>
+                <span
+                  class="badge bg-primary-subtle text-primary rounded-circle p-2"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    class="bi bi-folder"
+                    viewBox="0 0 16 16"
+                  >
+                    <path
+                      d="M.54 3.87.5 3a2 2 0 0 1 2-2h3.672a2 2 0 0 1 1.414.586l.828.828A2 2 0 0 0 9.828 3h3.982a2 2 0 0 1 1.992 2.181l-.637 7A2 2 0 0 1 13.174 14H2.826a2 2 0 0 1-1.991-1.819l-.637-7a2 2 0 0 1 .342-1.31zM2.19 4a1 1 0 0 0-.996 1.09l.637 7a1 1 0 0 0 .995.91h10.348a1 1 0 0 0 .995-.91l.637-7A1 1 0 0 0 13.81 4zm4.69-1.707A1 1 0 0 0 6.172 2H2.5a1 1 0 0 0-1 .981l.006.139q.323-.119.684-.12h5.396z"
+                    />
+                  </svg>
+                </span>
+              </div>
+              <div class="fs-2 fw-bold text-main" id="kpiProyectosActivos">
+                0
+              </div>
+              <span class="text-sub small">activos este ciclo</span>
+            </div>
+          </div>
+
+          <div class="col-6 col-xl-3">
+            <div
+              class="card h-100 p-3 shadow-sm border-0 rounded-3 bg-white"
+            >
+              <div
+                class="d-flex align-items-center justify-content-between mb-2"
+              >
+                <span class="text-sub small fw-bold">Tareas pendientes</span>
+                <span
+                  class="badge bg-warning-subtle text-warning rounded-circle p-2"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    class="bi bi-list-task"
+                    viewBox="0 0 16 16"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M2 2.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5V3a.5.5 0 0 0-.5-.5zM3 3H2v1h1z"
+                    />
+                    <path
+                      d="M5 3.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5M5.5 7a.5.5 0 0 0 0 1h9a.5.5 0 0 0 0-1zm0 4a.5.5 0 0 0 0 1h9a.5.5 0 0 0 0-1z"
+                    />
+                    <path
+                      fill-rule="evenodd"
+                      d="M1.5 7a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5zM2 7h1v1H2zm0 3.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm1 .5H2v1h1z"
+                    />
+                  </svg>
+                </span>
+              </div>
+              <div class="fs-2 fw-bold text-main" id="kpiTareasPendientes">
+                0
+              </div>
+              <span class="text-danger small fw-medium" id="kpiTareasUrgentes"
+                >0 vencen pronto</span
+              >
+            </div>
+          </div>
+
+          <div class="col-6 col-xl-3">
+            <div
+              class="card h-100 p-3 shadow-sm border-0 rounded-3 bg-white"
+            >
+              <div
+                class="d-flex align-items-center justify-content-between mb-2"
+              >
+                <span class="text-sub small fw-bold">Completadas</span>
+                <span
+                  class="badge bg-success-subtle text-success rounded-circle p-2"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    class="bi bi-check2-circle"
+                    viewBox="0 0 16 16"
+                  >
+                    <path
+                      d="M2.5 8a5.5 5.5 0 0 1 8.25-4.764.5.5 0 0 0 .5-.866A6.5 6.5 0 1 0 14.5 8a.5.5 0 0 0-1 0 5.5 5.5 0 1 1-11 0"
+                    />
+                    <path
+                      d="M15.354 3.354a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0z"
+                    />
+                  </svg>
+                </span>
+              </div>
+              <div class="fs-2 fw-bold text-main" id="kpiTareasCompletadas">
+                0
+              </div>
+              <span class="text-success small fw-medium" id="kpiTareasSemana"
+                >+0 esta semana</span
+              >
+            </div>
+          </div>
+
+          <div class="col-6 col-xl-3">
+            <div
+              class="card h-100 p-3 shadow-sm border-0 rounded-3 bg-white"
+            >
+              <div
+                class="d-flex align-items-center justify-content-between mb-2"
+              >
+                <span class="text-sub small fw-bold">Pulso de Equipos</span>
+                <span class="badge bg-info-subtle text-info rounded-circle p-2">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    class="bi bi-activity"
+                    viewBox="0 0 16 16"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M6 2a.5.5 0 0 1 .47.33L10 12.036l1.53-4.208A.5.5 0 0 1 12 7.5h3.5a.5.5 0 0 1 0 1h-3.15l-1.88 5.17a.5.5 0 0 1-.94 0L6 3.964 4.47 8.171A.5.5 0 0 1 4 8.5H.5a.5.5 0 0 1 0-1h3.15l1.88-5.17A.5.5 0 0 1 6 2"
+                    />
+                  </svg>
+                </span>
+              </div>
+              <div class="fs-2 fw-bold text-main" id="kpiPulsoEquipos">-</div>
+              <span class="text-sub small" id="kpiPulsoDetalle"
+                >Sin datos registrados</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-12 col-xl-7">
+            <div
+              class="card border-0 rounded-3 shadow-sm bg-white p-4 h-100"
+            >
+              <div
+                class="d-flex align-items-center justify-content-between mb-3"
+              >
+                <div>
+                  <h2 class="h5 fw-bold text-main mb-0">Proyectos en curso</h2>
+                  <small class="text-sub"
+                    >Avance y pulso individual de cada equipo</small
+                  >
+                </div>
+                <a
+                  href="proyectos.html"
+                  class="small fw-semibold text-decoration-none text-brand"
+                >
+                  Ver todos
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    class="bi bi-arrow-right"
+                    viewBox="0 0 16 16"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"
+                    />
+                  </svg>
+                </a>
+              </div>
+
+              <div
+                class="d-flex flex-column gap-3"
+                id="contenedorProyectosResumen"
+              >
+                <div class="text-center py-5" id="emptyStateProyectos">
+                  <p class="text-sub mb-2">
+                    Aún no tienes proyectos registrados.
+                  </p>
+                  <button
+                    class="btn btn-moodup-primary"
+                    data-bs-toggle="modal"
+                    data-bs-target="#nuevoProyectoModal"
+                    type="button"
+                  >
+                    Crear el primero
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-xl-5">
+            <div
+              class="card border-0 rounded-3 shadow-sm bg-white p-4 h-100"
+            >
+              <div
+                class="d-flex align-items-center justify-content-between mb-3"
+              >
+                <div>
+                  <h2 class="h5 fw-bold text-main mb-0">Tareas prioritarias</h2>
+                  <small class="text-sub">Próximos entregables</small>
+                </div>
+                <span
+                  class="badge bg-secondary-subtle text-secondary rounded-pill"
+                  id="badgeTotalTareas"
+                >
+                  0 pendientes
+                </span>
+              </div>
+
+              <div
+                class="list-group list-group-flush"
+                id="contenedorTareasResumen"
+              >
+                <div class="text-center py-5" id="emptyStateTareas">
+                  <p class="text-sub small mb-0">
+                    No hay tareas pendientes por resolver.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+        <!-- Modal: Nuevo Proyecto (Diseño Moderno Bootstrap 5) -->
+    <div
+      class="modal fade"
+      id="nuevoProyectoModal"
+      tabindex="-1"
+      aria-labelledby="nuevoProyectoModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered" style="max-width: 580px;">
+        <div class="modal-content border-0 shadow-lg rounded-3 overflow-hidden">
+          <div class="modal-header border-0 bg-light px-4 pt-4 pb-3">
+            <div class="d-flex align-items-center gap-3">
+              <div
+                class="rounded-3 bg-primary-subtle text-primary p-2 d-flex align-items-center justify-content-center"
+                style="width: 44px; height: 44px;"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-folder-plus" viewBox="0 0 16 16">
+                  <path d="m.5 3 .04.87a2 2 0 0 0-.342 1.311l.637 7A2 2 0 0 0 2.826 14H9v-1H2.826a1 1 0 0 1-.995-.91l-.637-7A1 1 0 0 1 2.19 4h11.62a1 1 0 0 1 .996.91l.637 7A1 1 0 0 1 14.45 13H11v1h3.449a2 2 0 0 0 1.99-1.819l.637-7a2 2 0 0 0-.342-1.31L16.5 3z"/>
+                  <path d="M8.5 6.5a.5.5 0 0 0-1 0V8H6a.5.5 0 0 0 0 1h1.5v1.5a.5.5 0 0 0 1 0V9H10a.5.5 0 0 0 0-1H8.5z"/>
+                  <path d="M3.5 2a.5.5 0 0 0-.5.5v1h10v-1a.5.5 0 0 0-.5-.5z"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="modal-title fs-5 fw-bold text-dark mb-0" id="nuevoProyectoModalLabel">
+                  Nuevo Proyecto
+                </h2>
+                <p class="text-secondary small mb-0">
+                  Crea un espacio colaborativo para coordinar entregables y el bienestar del equipo
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn-close shadow-none"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar modal"
+            ></button>
+          </div>
+
+          <form id="formNuevoProyecto">
+            <div class="modal-body p-4 text-main">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="nombreProyecto" class="form-label small fw-semibold text-secondary mb-1">
+                    Nombre del proyecto <span class="text-danger">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control rounded-3 py-2 px-3"
+                    id="nombreProyecto"
+                    name="nombreProyecto"
+                    placeholder="Ej. Sistema de Reservas"
+                    required
+                  />
+                </div>
+
+                <div class="col-md-6">
+                  <label for="materiaProyecto" class="form-label small fw-semibold text-secondary mb-1">
+                    Curso o materia <span class="text-danger">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control rounded-3 py-2 px-3"
+                    id="materiaProyecto"
+                    name="materiaProyecto"
+                    placeholder="Ej. Arquitectura de Software"
+                    required
+                  />
+                </div>
+
+                <div class="col-md-6">
+                  <label for="fechaEntregaProyecto" class="form-label small fw-semibold text-secondary mb-1">
+                    Fecha límite <span class="text-danger">*</span>
+                  </label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0 text-secondary rounded-start-3">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" class="bi bi-calendar-event" viewBox="0 0 16 16">
+                        <path d="M11 6.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5z"/>
+                        <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z"/>
+                      </svg>
+                    </span>
+                    <input
+                      type="date"
+                      class="form-control border-start-0 rounded-end-3 py-2"
+                      id="fechaEntregaProyecto"
+                      name="fechaEntregaProyecto"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="prioridadProyecto" class="form-label small fw-semibold text-secondary mb-1">
+                    Prioridad <span class="text-danger">*</span>
+                  </label>
+                  <select
+                    class="form-select rounded-3 py-2"
+                    id="prioridadProyecto"
+                    name="prioridadProyecto"
+                    required
+                  >
+                    <option value="" selected disabled>Selecciona la prioridad...</option>
+                    <option value="alta">Alta (Entregable final / Examen)</option>
+                    <option value="media">Media (Avance semanal / Práctica)</option>
+                    <option value="baja">Baja (Actividad regular / Tarea)</option>
+                  </select>
+                </div>
+
+                <div class="col-12">
+                  <label for="descripcionProyecto" class="form-label small fw-semibold text-secondary mb-1">
+                    Descripción <span class="text-muted fw-normal">(opcional)</span>
+                  </label>
+                  <textarea
+                    class="form-control rounded-3 py-2 px-3 no-resize"
+                    id="descripcionProyecto"
+                    name="descripcionProyecto"
+                    rows="3"
+                    placeholder="Objetivos del proyecto, rúbrica o criterios de entrega..."
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="modal-footer border-0 bg-light px-4 py-3 gap-2">
+              <button
+                type="button"
+                class="btn btn-moodup-cancel"
+                data-bs-dismiss="modal"
+                id="btnCancelarCrearTarea"
+              >
+                Cancelar
+              </button>
+              <button
+                type="submit"
+                class="btn btn-moodup-primary d-inline-flex align-items-center gap-2"
+                id="btnConfirmarCrearTarea"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-lg" viewBox="0 0 16 16">
+                  <path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"/>
+                </svg>
+                Crear Proyecto
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal para unirse al proyecto tras una invitación por enlace -->
+    <div
+      class="modal fade"
+      id="modalIngresarProyecto"
+      tabindex="-1"
+      aria-labelledby="modalIngresarProyectoLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+          <div class="modal-header border-bottom border-custom bg-light">
+            <div class="d-flex align-items-center gap-2">
+              <div
+                class="rounded-circle bg-brand-subtle text-brand p-2 d-flex align-items-center justify-content-center"
+                style="width: 36px; height: 36px"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  fill="currentColor"
+                  class="bi bi-people-fill"
+                  viewBox="0 0 16 16"
+                >
+                  <path
+                    d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6m-5.784 6A2.24 2.24 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.3 6.3 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1zM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5"
+                  />
+                </svg>
+              </div>
+              <h5
+                class="modal-title fs-5 fw-bold text-main mb-0"
+                id="modalIngresarProyectoLabel"
+              >
+                Invitación a Proyecto
+              </h5>
+            </div>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar"
+            ></button>
+          </div>
+          <div class="modal-body text-main p-4">
+            <p class="text-sub small mb-3">
+              <div class="alert alert-secondary py-2 px-3 small rounded-3 mb-2 d-flex align-items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-info-circle flex-shrink-0" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/></svg><span>Módulo de invitaciones deshabilitado para este avance.</span></div>
+            </p>
+            <div class="p-3 rounded-3 border border-custom bg-light mb-3">
+              <span
+                class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1 small fw-semibold mb-2"
+                id="modalIngresarCurso"
+              >
+                Curso
+              </span>
+              <h5 class="fw-bold text-main mb-1" id="modalIngresarNombre">
+                Cargando proyecto...
+              </h5>
+              <p
+                class="text-sub small mb-0 line-clamp-2"
+                id="modalIngresarDesc"
+              >
+                ...
+              </p>
+            </div>
+            <p class="small text-sub mb-0">
+              Al ingresar tendrás acceso al tablero Kanban, seguimiento de
+              entregables y pulso emocional del equipo.
+            </p>
+          </div>
+          <div class="modal-footer border-top border-custom gap-2 py-3">
+            <button
+              type="button"
+              class="btn btn-moodup-cancel"
+              data-bs-dismiss="modal"
+              id="btnRechazarInvitacionModal"
+            >
+              Rechazar
+            </button>
+            <button
+              type="button"
+              class="btn btn-moodup-primary d-inline-flex align-items-center gap-2"
+              id="btnAceptarInvitacionModal" disabled
+            >
+              <span>Ingresar al proyecto</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="currentColor"
+                class="bi bi-arrow-right"
+                viewBox="0 0 16 16"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div
+        id="creacionProyecto"
+        class="toast"
+        role="alert"
+        aria-live="assertive"
+        aria-atomic="true"
+      >
+        <div class="toast-header">
+          <img
+            src="img/favicon.ico"
+            class="rounded-3 me-2 object-fit-contain"
+            alt="logo MoodUp"
+            width="24"
+            height="24"
+          />
+          <strong class="me-auto">MoodUp</strong>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="toast"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="toast-body">Se ha creado tú proyecto.</div>
+      </div>
+    </div>
+  </body>
+</html>

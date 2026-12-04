@@ -1,0 +1,550 @@
+/* Root */
+:root {
+  --font-heading: "Fraunces", Georgia, serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+
+  --color-primary: #118ab2;
+  --color-accent: #06d6a0;
+  --color-dark: #1e293b;
+
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f1f5f9;
+
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #64748b;
+  --color-border: #e2e8f0;
+
+  --gradient-primary: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-accent)
+  );
+  --gradient-dark: linear-gradient(
+    135deg,
+    var(--color-dark),
+    var(--color-primary)
+  );
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-text-primary);
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(17, 138, 178, 0.08),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(6, 214, 160, 0.08),
+      transparent 25%
+    ),
+    var(--color-background);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Títulos */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.hero-title,
+.form-label,
+.section-heading h2,
+.step-card h3,
+.feature-card h3 {
+  font-family: var(--font-heading);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+}
+
+p {
+  margin-bottom: 0;
+}
+
+section[id] {
+  scroll-margin-top: 7rem;
+}
+
+/* Header y Navbar (index.html) */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(248, 250, 252, 0.85);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.navbar {
+  padding: 0;
+}
+
+.navbar .nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1rem;
+  border-radius: 0.75rem;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  font-size: 1rem;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active,
+.navbar .nav-link:focus-visible {
+  color: var(--color-primary);
+  background: rgba(17, 138, 178, 0.08);
+  transform: translateY(-1px);
+}
+
+.img-logo {
+  width: 180px;
+  height: 70px;
+  object-fit: cover;
+  object-position: center 65%;
+}
+
+/* Botones (index.html) */
+.btn-nav,
+.btn-nav-primary,
+.btn-cta {
+  padding: 0.75rem 1.3rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn-nav:hover,
+.btn-nav-primary:hover,
+.btn-cta:hover {
+  transform: translateY(-1px);
+}
+
+.btn-nav {
+  border: 1px solid rgba(17, 138, 178, 0.25);
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--color-primary);
+}
+
+.btn-nav:hover {
+  background: #fff;
+  color: var(--color-primary);
+}
+
+.btn-nav-primary,
+.btn-cta {
+  border: none;
+  background: var(--gradient-primary);
+  color: #fff;
+  box-shadow: 0 12px 24px rgba(17, 138, 178, 0.22);
+}
+
+.btn-nav-primary:hover,
+.btn-cta:hover {
+  color: #fff;
+  box-shadow: 0 14px 28px rgba(17, 138, 178, 0.28);
+}
+
+.btn-cta-secondary {
+  background: #fff;
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  box-shadow: none;
+}
+
+.btn-cta-secondary:hover {
+  background: rgba(17, 138, 178, 0.06);
+  color: var(--color-primary);
+}
+
+/* Hero Sección (index.html) */
+.hero-title {
+  margin-top: 1.25rem;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.hero-copy {
+  margin-top: 1.25rem;
+  max-width: 600px;
+  font-size: 1.12rem;
+  line-height: 1.8;
+  color: var(--color-text-secondary);
+}
+
+/* Secciones Generales y Pasos (index.html) */
+.section-heading {
+  max-width: 640px;
+  margin: 0 auto 1rem;
+}
+
+.section-heading h2,
+.cta-box h2 {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--color-text-primary);
+}
+
+.step-icon {
+  width: 88px;
+  height: 88px;
+}
+
+.step-icon-green {
+  background-color: #a7dcc7;
+  color: #1b4332;
+}
+
+.step-icon-purple {
+  background-color: #c9bfe8;
+  color: #3d3460;
+}
+
+.step-icon-pink {
+  background-color: #f1c3c7;
+  color: #5c2c31;
+}
+
+/* Cards (index.html) */
+.section-fullview {
+  min-height: calc(100vh - 75px);
+  scroll-margin-top: 4.5rem;
+}
+
+.feature-card,
+.step-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.04);
+}
+
+.feature-card {
+  padding: 1.7rem 1.4rem;
+}
+
+.feature-card h3 {
+  margin: 0 0 0.7rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.feature-card p {
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  text-align: justify;
+}
+
+.feature-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 1rem;
+  border-radius: 16px;
+}
+
+.feature-icon svg {
+  width: 28px;
+  height: 28px;
+  fill: #fff;
+}
+
+.feature-icon.cyan {
+  background: var(--gradient-primary);
+}
+
+.feature-icon.blue {
+  background: linear-gradient(135deg, var(--color-primary), #0284c7);
+}
+
+.feature-icon.purple {
+  background: var(--gradient-dark);
+}
+
+.step-card {
+  height: 100%;
+  padding: 2rem 1.5rem;
+}
+
+.step-card h3 {
+  margin: 0 0 0.7rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.step-card p {
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  text-align: justify;
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 1rem;
+  border-radius: 14px;
+  background: var(--gradient-primary);
+  color: #fff;
+  font-weight: 800;
+}
+
+/* Footer (index.html) */
+.site-footer {
+  padding: 1.5rem 0;
+  background: var(--color-dark);
+  color: var(--color-surface-soft);
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 700;
+}
+
+.footer-logo {
+  width: 110px;
+  height: auto;
+}
+
+/* Vistas de Login y Register (login.html y register.html) */
+#lado-izquierdo {
+  background: var(--gradient-dark);
+  color: var(--color-surface);
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+
+#lado-izquierdo .imagen-panel-login,
+#lado-izquierdo .imagen-panel-register {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  opacity: 0.18;
+}
+
+#lado-izquierdo h1,
+#lado-izquierdo p {
+  position: relative;
+  z-index: 1;
+}
+
+#lado-izquierdo h1 {
+  margin: 0;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+#lado-izquierdo p {
+  max-width: 500px;
+  margin: 0;
+  color: var(--color-surface-soft);
+}
+
+.form-login,
+.form-register {
+  max-width: 520px;
+}
+
+.form-login a,
+.form-register a {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.form-login a:hover,
+.form-register a:hover {
+  text-decoration: underline;
+}
+
+.form-register .btn-main,
+.form-login .btn-main,
+button[type="submit"].btn-main {
+  margin: 25px auto 0;
+  padding: 0.75rem 1.3rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: var(--gradient-primary);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 14px 26px rgba(17, 138, 178, 0.22);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.2s ease,
+    color 0.15s ease;
+}
+
+.form-register .btn-main:hover,
+.form-login .btn-main:hover,
+button[type="submit"].btn-main:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 30px rgba(17, 138, 178, 0.28);
+}
+
+#registerMessage,
+#loginMessage {
+  width: 100%;
+  margin: 0 0 1rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.logo-login,
+.logo-register {
+  display: block;
+  width: 260px;
+  margin: 0 auto 1.5rem;
+}
+
+.form-label {
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+/* Floating inputs e Iconos centrados (Solución del desplazamiento) */
+.form-login .form-floating,
+.form-register .form-floating {
+  position: relative;
+  display: block;
+}
+
+.form-login .form-floating .form-control,
+.form-register .form-floating .form-control {
+  padding-right: 3.5rem;
+  border-color: var(--color-border);
+}
+
+.form-login .form-floating .form-control:focus,
+.form-register .form-floating .form-control:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 0.25rem rgba(17, 138, 178, 0.15);
+}
+
+.form-login .password-input-group .form-control,
+.form-register .password-input-group .form-control {
+  padding-right: 1rem;
+}
+
+/* Fijamos la altura a la del input para que el texto de error no mueva el icono */
+.form-login .form-floating .input-group-text,
+.form-register .form-floating .input-group-text {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 42px;
+  min-width: 42px;
+  height: calc(3.5rem + 2px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  color: var(--color-text-secondary);
+}
+
+.form-login .form-floating .input-group-text svg,
+.form-register .form-floating .input-group-text svg {
+  width: 17px;
+  height: 17px;
+}
+
+#como-funciona,
+#preguntas-frecuentes {
+  background-color: var(--color-surface-soft);
+}
+
+/* Elimina los iconos nativos de Bootstrap (check verde y exclamación roja) */
+.form-register .form-control.is-valid,
+.form-register .form-control.is-invalid,
+.form-login .form-control.is-valid,
+.form-login .form-control.is-invalid {
+  background-image: none !important;
+}
+
+.form-floating:has(.is-invalid) .input-group-text {
+  color: #dc3545;
+}
+
+/* Checkbox con branding de MoodUp */
+.form-check-input:checked {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.form-check-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 0.25rem rgba(17, 138, 178, 0.15);
+}
+
+.form-check-input.is-invalid {
+  border-color: #dc3545;
+}
+
+.btn,
+.card {
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
